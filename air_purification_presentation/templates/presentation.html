@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Behind Air Purification - 3D Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            color: white;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #ffd700;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .text-section {
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        .text-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .text-section li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .text-section li:before {
+            content: "⚛️";
+            position: absolute;
+            left: 0;
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .full-canvas {
+            grid-column: 1 / -1;
+            height: 500px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .equation {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .evidence {
+            background: rgba(255, 215, 0, 0.2);
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">8</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" data-slide="1">
+            <div class="slide-content">
+                <h1 class="floating">🌍 The Chemistry Behind Air Purification</h1>
+                <h2>From Molecules to Clean Air</h2>
+                <div class="canvas-container full-canvas">
+                    <canvas id="canvas-slide1"></canvas>
+                </div>
+                <p style="text-align: center; font-size: 1.3em; margin-top: 20px;">
+                    An Interactive 3D Journey Through Chemical Processes
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Air Composition -->
+        <div class="slide" data-slide="2">
+            <div class="slide-content">
+                <h2>Air Composition & Pollution</h2>
+                <div class="content-grid">
+                    <div class="text-section">
+                        <ul>
+                            <li><span class="highlight">78% N₂</span> - Nitrogen</li>
+                            <li><span class="highlight">21% O₂</span> - Oxygen</li>
+                            <li><span class="highlight">1% Ar</span> - Argon</li>
+                            <li><span class="highlight">0.04% CO₂</span> - Carbon Dioxide</li>
+                        </ul>
+                        <div class="equation">
+                            Incomplete Combustion:<br>
+                            C + O₂ → CO (toxic)
+                        </div>
+                        <div class="evidence">
+                            📊 WHO: Air pollution causes 7 million premature deaths annually
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas-slide2"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Physical Filtration -->
+        <div class="slide" data-slide="3">
+            <div class="slide-content">
+                <h2>Physical Filtration - HEPA Filters</h2>
+                <div class="content-grid">
+                    <div class="text-section">
+                        <ul>
+                            <li>Traps particles <span class="highlight">&gt;0.3 μm</span></li>
+                            <li>Uses <span class="highlight">van der Waals forces</span></li>
+                            <li>Electrostatic attraction</li>
+                            <li>No chemical reactions</li>
+                        </ul>
+                        <div class="evidence">
+                            ✅ HEPA filters remove 99.97% of particles (EPA standards)
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas-slide3"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Activated Carbon -->
+        <div class="slide" data-slide="4">
+            <div class="slide-content">
+                <h2>Adsorption - Activated Carbon</h2>
+                <div class="content-grid">
+                    <div class="text-section">
+                        <ul>
+                            <li>Surface area: <span class="highlight">500-1500 m²/g</span></li>
+                            <li>Physisorption (weak van der Waals)</li>
+                            <li>Chemisorption (chemical bonding)</li>
+                            <li>Removes VOCs and odors</li>
+                        </ul>
+                        <div class="equation">
+                            Surface groups (-OH, -COOH)<br>
+                            + H₂S → Adsorbed species
+                        </div>
+                        <div class="evidence">
+                            📈 Removes up to 95% of VOCs (Environmental Science & Technology)
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas-slide4"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Photocatalysis -->
+        <div class="slide" data-slide="5">
+            <div class="slide-content">
+                <h2>Oxidation & Photocatalysis</h2>
+                <div class="content-grid">
+                    <div class="text-section">
+                        <ul>
+                            <li><span class="highlight">TiO₂</span> nanoparticles + UV light</li>
+                            <li>Generates reactive oxygen species (ROS)</li>
+                            <li>•OH radicals degrade organics</li>
+                            <li>Redox reactions</li>
+                        </ul>
+                        <div class="equation">
+                            O₂ → O + O<br>
+                            O + O₂ → O₃<br>
+                            Benzene + •OH → CO₂ + H₂O
+                        </div>
+                        <div class="evidence">
+                            ⚡ Reduces VOCs by 70-90% (Applied Catalysis B)
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas-slide5"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Ionization -->
+        <div class="slide" data-slide="6">
+            <div class="slide-content">
+                <h2>Ionization & Electrostatic Precipitation</h2>
+                <div class="content-grid">
+                    <div class="text-section">
+                        <ul>
+                            <li>Corona discharge charges particles</li>
+                            <li>Electrostatic plates attract ions</li>
+                            <li>Plasma chemistry: O₂⁺, O⁻</li>
+                            <li>⚠️ Can produce ozone byproduct</li>
+                        </ul>
+                        <div class="evidence">
+                            🏭 99% efficiency for smoke removal in industrial ESP (EPA)
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas-slide6"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Biological Methods -->
+        <div class="slide" data-slide="7">
+            <div class="slide-content">
+                <h2>Biological & Hybrid Methods</h2>
+                <div class="content-grid">
+                    <div class="text-section">
+                        <ul>
+                            <li><span class="highlight">Biofiltration:</span> Microbes metabolize pollutants</li>
+                            <li>Enzymatic reactions</li>
+                            <li>Microbial redox processes</li>
+                            <li>Hybrid: Adsorption + Oxidation</li>
+                        </ul>
+                        <div class="equation">
+                            Bacteria: NH₃ → NO₃⁻
+                        </div>
+                        <div class="evidence">
+                            🦠 Removes 80-95% of odors (Bioresource Technology)
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas-slide7"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Applications -->
+        <div class="slide" data-slide="8">
+            <div class="slide-content">
+                <h2>Real-World Applications & Future</h2>
+                <div class="content-grid">
+                    <div class="text-section">
+                        <h3 style="color: #ffd700;">Applications:</h3>
+                        <ul>
+                            <li>Home purifiers (Dyson, etc.)</li>
+                            <li>Industrial scrubbers</li>
+                            <li>Vehicle cabin filters</li>
+                            <li>HVAC systems</li>
+                        </ul>
+                        <h3 style="color: #ffd700; margin-top: 20px;">Future:</h3>
+                        <ul>
+                            <li>Graphene nanomaterials</li>
+                            <li>Green catalysts</li>
+                            <li>AI-optimized systems</li>
+                        </ul>
+                        <div class="evidence">
+                            🦠 COVID-19: HEPA in HVAC reduced transmission by 50-80% (CDC)
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="canvas-slide8"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prev-btn">← Previous</button>
+            <button class="nav-button" id="next-btn">Next →</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="/static/presentation.js"></script>
+</body>
+</html>
